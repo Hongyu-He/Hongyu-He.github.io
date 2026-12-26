@@ -22,13 +22,20 @@ class Page(HTMLParser):
 
 
 class SiteTest(unittest.TestCase):
-    def test_terms_match_preprint_table_one(self):
+    def test_model_collapse_is_a_current_research_topic(self):
         home = Page(ROOT / "index.html")
-        choices = [field for field in home.attributes("input") if field.get("name") == "generation"]
-        self.assertEqual([int(field["value"]) for field in choices], [656, 464, 379, 303, 222])
-        self.assertEqual(sum("checked" in field for field in choices), 1)
-        sources = [a["href"] for a in home.attributes("a")]
-        self.assertIn("https://arxiv.org/pdf/2601.12946v4#page=7", sources)
+        topics = [link["href"] for link in home.attributes("a") if link.get("class") == "topic"]
+        self.assertIn("research.html#collapse", topics)
+
+    def test_feature_links_to_the_public_preprint(self):
+        home = Page(ROOT / "index.html")
+        self.assertIn("https://arxiv.org/abs/2601.12946", [a["href"] for a in home.attributes("a")])
+
+    def test_feedback_loop_has_one_initial_step(self):
+        home = Page(ROOT / "index.html")
+        steps = [field for field in home.attributes("input") if field.get("name") == "feedback"]
+        self.assertEqual([step["value"] for step in steps], ["note", "data", "model"])
+        self.assertEqual(sum("checked" in step for step in steps), 1)
 
     def test_internal_links_and_assets_resolve(self):
         pages = {path: Page(path) for path in ROOT.glob("*.html")}

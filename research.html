@@ -32,9 +32,9 @@
 <main id="main" class="wrap subpage">
   <div class="page-head">
     <h1>Research</h1>
-    <p>I study how language models reason about evidence. If a model proposes a new
-      hypothesis for every observation, how can we tell whether it spotted anything
-      that current knowledge cannot explain?</p>
+    <p>How can AI agents recognize an observation that challenges a theory?
+      And when models learn from one another, what happens to the unusual
+      observations that could lead to a discovery?</p>
   </div>
 
   <section id="questions" class="essay">
@@ -96,6 +96,28 @@
     </div>
   </section>
 
+  <section id="collapse" class="essay">
+    <div class="margin">
+      <h2>Model collapse</h2>
+      <p>Ongoing research</p>
+    </div>
+    <div class="prose">
+      <h3>Which patterns survive repeated training on AI-generated data?</h3>
+      <p>I study when generative models lose the ability to represent the full
+        range of examples in their training data. I’m especially interested in
+        how to detect the loss of rare patterns and how to prevent it.</p>
+      <p>Medicine gives this question a concrete setting. An AI-assisted report
+        can enter a patient’s record and later become training data. My coauthors
+        and I ask whether subsequent models can still describe the variety of
+        findings that clinicians encounter, including uncommon ones.</p>
+      <div class="references">
+        <a href="https://arxiv.org/abs/2601.12946">Public preprint</a>
+        <a href="index.html#study">Explore the feedback loop</a>
+        <a href="publications.html#contamination">Authors and links</a>
+      </div>
+    </div>
+  </section>
+
   <section id="beliefs" class="essay">
     <div class="margin">
       <h2>Belief revision</h2>
@@ -132,30 +154,6 @@
           hospitals gives every site equal weight. Both calculations are valid, but
           they answer different questions.</p>
       </details>
-    </div>
-  </section>
-
-  <section id="collapse" class="essay">
-    <div class="margin">
-      <h2>Model collapse</h2>
-      <p>2026 preprint</p>
-    </div>
-    <div class="prose">
-      <h3>What happens when training data come from an earlier model?</h3>
-      <p>My coauthors and I studied how repeated training on synthetic data changes
-        clinical text, image reports and medical images. We also tested whether
-        keeping real examples in the training set or filtering synthetic ones
-        could preserve diversity.</p>
-      <p>The <a href="index.html#study">homepage figure</a> shows one text experiment.
-        We used 790 clinical documents from the i2b2 dataset. The original notes
-        contained 656 distinct medical terms. Four generations of synthetic notes
-        contained 464, 379, 303 and 222, respectively. These counts measure vocabulary
-        breadth. Evaluating diagnostic accuracy requires a separate test.</p>
-      <div class="references">
-        <a href="https://arxiv.org/abs/2601.12946">Preprint</a>
-        <a href="https://arxiv.org/pdf/2601.12946v4#page=7">Source table</a>
-        <a href="publications.html#contamination">Authors and links</a>
-      </div>
     </div>
   </section>
 

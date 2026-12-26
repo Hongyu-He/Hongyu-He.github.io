@@ -38,8 +38,8 @@
       <h1 id="name">Hongyu He</h1>
       <p>PhD candidate at the <strong>National University of Singapore</strong></p>
     </div>
-    <p class="intro">I study how AI agents choose scientific questions. I test whether language
-      models can spot gaps in a theory and find evidence that challenges it.</p>
+    <p class="intro">I study how AI agents identify gaps in scientific knowledge and when
+      training on AI-generated data leads to model collapse.</p>
     <p class="byline">I work with <a href="https://cde.nus.edu.sg/ece/staff/liu-dianbo/">Dianbo Liu</a>
       in the ASI Lab. I interned at ByteDance and did research at Duke.</p>
     <ul class="profile-links">
@@ -66,82 +66,64 @@
   <article class="feature" aria-labelledby="study">
     <div class="story">
       <p class="credit"><strong>Hongyu He</strong> et al. <span>2026 preprint</span></p>
-      <h2 id="study">When AI learns from its own clinical notes</h2>
-      <p>We studied model collapse in the i2b2 clinical notes dataset. After four rounds
-        of training on model-generated notes, the number of distinct medical terms fell from 656 to 222.</p>
+      <h2 id="study">Model collapse in medical AI</h2>
+      <p>When AI helps write a medical record, its words can end up in the training
+        data for future models. Will those models still capture rare but important
+        clinical findings?</p>
       <div class="references">
         <a href="https://arxiv.org/abs/2601.12946">Read preprint <svg viewBox="0 0 16 16" class="external" aria-hidden="true"><path d="M3 13 13 3H4m9 0v9"/></svg></a>
-        <a href="research.html#collapse">Study design</a>
+        <a href="research.html#collapse">Research questions</a>
       </div>
     </div>
 
     <figure class="study-figure">
-      <figcaption>Distinct medical terms
-        <a href="https://arxiv.org/pdf/2601.12946v4#page=7">Table 1 <svg viewBox="0 0 16 16" class="external" aria-hidden="true"><path d="M3 13 13 3H4m9 0v9"/></svg></a>
-      </figcaption>
-      <svg aria-hidden="true" width="0" height="0" class="defs">
-        <defs>
-          <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1.33" fill="#bfd6df"/>
-          </pattern>
-          <pattern id="active-dots" width="4" height="4" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1.45" fill="#81edc7"/>
-          </pattern>
-        </defs>
-      </svg>
-      <!-- Each full row contains 16 dots. Partial rows preserve the exact Table 1 counts. -->
-      <fieldset class="series">
-        <legend class="sr-only">Choose a generation to compare with the original clinical notes</legend>
-        <label class="sample">
-          <input type="radio" name="generation" value="656">
-          <span class="count">656</span>
-          <svg class="bar" viewBox="0 0 64 164" aria-hidden="true">
-            <rect width="64" height="164"/>
-            <path d="M0 0V164H64V0Z"/>
+      <figcaption>The feedback loop <span>Choose a step</span></figcaption>
+      <fieldset>
+        <legend class="sr-only">How an AI-generated note can become training data</legend>
+        <div class="loop">
+          <svg class="forward" viewBox="0 0 420 84" aria-hidden="true">
+            <path d="M120 42h39m-7-7 7 7-7 7M260 42h39m-7-7 7 7-7 7"/>
           </svg>
-          <span class="sample-name">Original</span>
-          <span class="comparison">Baseline vocabulary in the original notes</span>
-        </label>
-        <label class="sample">
-          <input type="radio" name="generation" value="464">
-          <span class="count">464</span>
-          <svg class="bar" viewBox="0 0 64 164" aria-hidden="true">
-            <rect width="64" height="164"/>
-            <path d="M0 48V164H64V48Z"/>
+
+          <input type="radio" id="note" name="feedback" value="note" aria-describedby="note-explanation" checked>
+          <label for="note">
+            <svg viewBox="0 0 84 84" aria-hidden="true">
+              <path d="M25 20h23l11 11v33H25z M48 20v11h11"/>
+              <path d="M32 33h10m-5-5v10m-5 7h20m-20 6h20m-20 6h12"/>
+            </svg>
+            Clinical note
+          </label>
+          <p id="note-explanation">A clinician uses AI to draft a note that becomes part of a patient’s record.</p>
+
+          <input type="radio" id="data" name="feedback" value="data" aria-describedby="data-explanation">
+          <label for="data">
+            <svg viewBox="0 0 84 84" aria-hidden="true">
+              <ellipse cx="42" cy="27" rx="20" ry="7"/>
+              <path d="M22 27v30a20 7 0 0 0 40 0V27M22 37a20 7 0 0 0 40 0M22 47a20 7 0 0 0 40 0"/>
+              <path d="M30 37v.5M30 47v.5M30 57v.5" stroke-width="3"/>
+            </svg>
+            Training data
+          </label>
+          <p id="data-explanation">When records are collected for training, AI-generated text can enter the dataset alongside human writing.</p>
+
+          <input type="radio" id="model" name="feedback" value="model" aria-describedby="model-explanation">
+          <label for="model">
+            <svg viewBox="0 0 84 84" aria-hidden="true">
+              <path d="m23 29 19-8v42L23 55l19-13-19-13m19-8 19 8-19 13 19 13-19 8M23 29v26m38-26v26" opacity=".75"/>
+              <g fill="currentColor" stroke="none">
+                <circle cx="23" cy="29" r="4"/><circle cx="23" cy="55" r="4"/>
+                <circle cx="42" cy="21" r="4"/><circle cx="42" cy="42" r="4"/><circle cx="42" cy="63" r="4"/>
+                <circle cx="61" cy="29" r="4"/><circle cx="61" cy="55" r="4"/>
+              </g>
+            </svg>
+            Next model
+          </label>
+          <p id="model-explanation">A model trained on these records can help draft the next set of notes, continuing the cycle.</p>
+
+          <svg class="return" viewBox="0 0 420 38" aria-hidden="true">
+            <path d="M350 2v8q0 17-17 17H87q-17 0-17-17V3m-7 7 7-7 7 7"/>
           </svg>
-          <span class="sample-name">Gen 1</span>
-          <span class="comparison">29.3% fewer terms than the original notes</span>
-        </label>
-        <label class="sample">
-          <input type="radio" name="generation" value="379">
-          <span class="count">379</span>
-          <svg class="bar" viewBox="0 0 64 164" aria-hidden="true">
-            <rect width="64" height="164"/>
-            <path d="M0 72V164H64V72Z M0 68h44v4H0Z"/>
-          </svg>
-          <span class="sample-name">Gen 2</span>
-          <span class="comparison">42.2% fewer terms than the original notes</span>
-        </label>
-        <label class="sample">
-          <input type="radio" name="generation" value="303">
-          <span class="count">303</span>
-          <svg class="bar" viewBox="0 0 64 164" aria-hidden="true">
-            <rect width="64" height="164"/>
-            <path d="M0 92V164H64V92Z M0 88h60v4H0Z"/>
-          </svg>
-          <span class="sample-name">Gen 3</span>
-          <span class="comparison">53.8% fewer terms than the original notes</span>
-        </label>
-        <label class="sample">
-          <input type="radio" name="generation" value="222" checked>
-          <span class="count">222</span>
-          <svg class="bar" viewBox="0 0 64 164" aria-hidden="true">
-            <rect width="64" height="164"/>
-            <path d="M0 112V164H64V112Z M0 108h56v4H0Z"/>
-          </svg>
-          <span class="sample-name">Gen 4</span>
-          <span class="comparison">66.2% fewer terms than the original notes</span>
-        </label>
+        </div>
       </fieldset>
     </figure>
   </article>
@@ -155,6 +137,11 @@
       <a class="topic" href="research.html#questions">
         <span>AI scientists</span>
         <strong>Can a model turn an unexplained observation into a useful question?</strong>
+        <svg viewBox="0 0 16 16" class="external" aria-hidden="true"><path d="m6 2 6 6-6 6"/></svg>
+      </a>
+      <a class="topic" href="research.html#collapse">
+        <span>Model collapse</span>
+        <strong>Can models learn from synthetic data without losing rare patterns?</strong>
         <svg viewBox="0 0 16 16" class="external" aria-hidden="true"><path d="m6 2 6 6-6 6"/></svg>
       </a>
       <a class="topic" href="research.html#beliefs">

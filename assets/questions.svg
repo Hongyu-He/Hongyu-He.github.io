@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 68" fill="none">
+  <style>
+    svg { color: #066f69 }
+    .point { fill: #c45121 }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #83dfcf }
+      .point { fill: #ffa372 }
+    }
+  </style>
+  <g stroke="currentColor" stroke-width="1.35">
+    <path d="M4 52Q38 46 56 38T92 12" stroke-dasharray="3 4" opacity=".48"/>
+    <circle cx="47" cy="12" r="9" opacity=".5"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="9" cy="45" r="2.3"/><circle cx="16" cy="56" r="2.3"/>
+    <circle cx="24" cy="45" r="2.3"/><circle cx="32" cy="52" r="2.3"/>
+    <circle cx="29" cy="35" r="2.3"/><circle cx="39" cy="41" r="2.3"/>
+    <circle cx="52" cy="46" r="2.3"/><circle cx="56" cy="32" r="2.3"/>
+    <circle cx="62" cy="41" r="2.3"/><circle cx="66" cy="26" r="2.3"/>
+    <circle cx="74" cy="32" r="2.3"/><circle cx="78" cy="19" r="2.3"/>
+    <circle cx="87" cy="17" r="2.3"/>
+  </g>
+  <circle class="point" cx="47" cy="12" r="4"/>
+</svg>

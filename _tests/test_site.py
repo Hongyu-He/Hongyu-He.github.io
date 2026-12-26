@@ -22,6 +22,26 @@ class Page(HTMLParser):
 
 
 class SiteTest(unittest.TestCase):
+    def test_research_overview_precedes_the_featured_paper(self):
+        home = Page(ROOT / "index.html")
+        headings = [heading["id"] for heading in home.attributes("h2")]
+        self.assertLess(headings.index("questions"), headings.index("study"))
+
+    def test_homepage_topics_open_the_corresponding_research_sections(self):
+        home = Page(ROOT / "index.html")
+        research = Page(ROOT / "research.html")
+        links = [a["href"] for a in home.attributes("a") if a.get("class") == "topic"]
+        sections = [s["id"] for s in research.attributes("section") if "id" in s]
+        self.assertEqual(links, ["research.html#" + section for section in sections])
+
+    def test_smoothing_control_has_a_label_and_an_explanation(self):
+        home = Page(ROOT / "index.html")
+        sliders = [field for field in home.attributes("input") if field.get("type") == "range"]
+        self.assertEqual(len(sliders), 1)
+        slider = sliders[0]
+        self.assertIn(slider["id"], [label.get("for") for label in home.attributes("label")])
+        self.assertIn(slider["aria-describedby"], [attrs.get("id") for _, attrs in home.elements])
+
     def test_model_collapse_is_a_current_research_topic(self):
         home = Page(ROOT / "index.html")
         topics = [link["href"] for link in home.attributes("a") if link.get("class") == "topic"]

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research | Hongyu He</title>
-<meta name="description" content="How Hongyu He studies AI scientists, belief revision, human oversight and model collapse, with illustrative examples and links to public work.">
+<meta name="description" content="Hongyu He’s research on AI scientists, model collapse, belief revision and human judgment in science.">
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="assets/style.css">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Research | Hongyu He">
-<meta property="og:description" content="How Hongyu He studies AI scientists, belief revision, human oversight and model collapse, with illustrative examples and links to public work.">
+<meta property="og:description" content="Hongyu He’s research on AI scientists, model collapse, belief revision and human judgment in science.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,9 +32,10 @@
 <main id="main" class="wrap subpage">
   <div class="page-head">
     <h1>Research</h1>
-    <p>How can AI agents recognize an observation that challenges a theory?
-      And when models learn from one another, what happens to the unusual
-      observations that could lead to a discovery?</p>
+    <p>An observation that defies a familiar explanation can be the start of a
+      discovery. What if that same observation gets lost as one generation of
+      models learns from the last? This question connects my work on AI
+      scientists and model collapse.</p>
   </div>
 
   <section id="questions" class="essay">
@@ -43,11 +44,11 @@
       <p>Ongoing research</p>
     </div>
     <div class="prose">
-      <h3>When does a pattern deserve a new question?</h3>
-      <p>I design evaluations in which a model gets a proposed explanation and a
-        set of observations. I test whether it can identify a gap in that explanation
-        and suggest what to measure next. Equally important are cases where the
-        observations fit what we already know.</p>
+      <h3>How can AI tell which questions are worth asking?</h3>
+      <p>One place to look for a good question is the gap between what we expect
+        and what we observe. I test whether a model can spot what an explanation
+        leaves unresolved and suggest what to measure next. I also test whether
+        it recognizes when the explanation already accounts for what we see.</p>
 
       <figure class="example">
         <figcaption><strong>A toy example</strong>
@@ -102,10 +103,10 @@
       <p>Ongoing research</p>
     </div>
     <div class="prose">
-      <h3>Which patterns survive repeated training on AI-generated data?</h3>
-      <p>I study when generative models lose the ability to represent the full
-        range of examples in their training data. I’m especially interested in
-        how to detect the loss of rare patterns and how to prevent it.</p>
+      <h3>What might we lose when AI learns from AI?</h3>
+      <p>What one model generates can become part of what the next model learns.
+        I study when that process narrows the range of patterns models can
+        represent and how to detect and prevent that loss.</p>
       <p>Medicine gives this question a concrete setting. An AI-assisted report
         can enter a patient’s record and later become training data. My coauthors
         and I ask whether subsequent models can still describe the variety of
@@ -124,10 +125,11 @@
       <p>Ongoing research</p>
     </div>
     <div class="prose">
-      <h3>Can a language model challenge a consensus it learned in training?</h3>
-      <p>I’m interested in a case where a model has learned both a widely repeated claim
-        and scattered observations that contradict it. Can it connect those observations on
-        its own? A useful test also needs cases where the consensus holds up.</p>
+      <h3>When should a model question what it has learned?</h3>
+      <p>I’m interested in how models weigh the strength of the evidence against
+        the familiarity of a claim. For example, can a model piece together
+        scattered observations that challenge a scientific consensus?
+        Can it also recognize when the consensus holds up?</p>
       <details>
         <summary>Why include a correct consensus?</summary>
         <p>A model that doubts every claim would look good on a test made entirely of
@@ -139,14 +141,14 @@
 
   <section id="oversight" class="essay">
     <div class="margin">
-      <h2>Human oversight</h2>
+      <h2>Human judgment</h2>
       <p>Project mentor</p>
     </div>
     <div class="prose">
-      <h3>When should an AI scientist consult the researcher?</h3>
-      <p>I mentor a project on the choices agents make when a study brief leaves
-        something open. We ask which decisions an agent can justify from the data and
-        which ones depend on the researcher’s intent.</p>
+      <h3>Which scientific decisions should we entrust to AI?</h3>
+      <p>Sometimes a choice about how to analyze data changes the question a study
+        answers. I mentor a project that asks when an AI agent can justify a choice
+        from the evidence and when it should ask the researcher what they intended.</p>
       <details>
         <summary>How could a choice change the study?</summary>
         <p>Suppose the goal is to compare performance across hospitals. An average

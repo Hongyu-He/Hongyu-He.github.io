@@ -40,7 +40,7 @@ h1, h2 { font-family: var(--display); font-weight: 500; line-height: 1.13; lette
 h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
 h2 { font-size: clamp(1.85rem, 3.2vw, 2.35rem); }
 h3 { font-weight: 600; line-height: 1.35; }
-h1, h2, h3 { text-wrap: balance; }
+h1, h2, h3, .topic strong { text-wrap: balance; }
 p { text-wrap: pretty; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .21em; }
 a:hover { text-decoration-thickness: 2px; }

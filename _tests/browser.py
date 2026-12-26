@@ -26,12 +26,16 @@ class BrowserTest(unittest.TestCase):
     def test_keyboard_smoothing_and_reset(self):
         home = self.open_page("index.html")
         slider = home.get_by_role("slider", name="Smoothing")
-        original = home.locator("canvas").screenshot()
+        canvas = home.locator("canvas")
+        original = canvas.evaluate("el => el.toDataURL()")
+        initial_value = slider.input_value()
         slider.press("End")
-        self.assertNotEqual(home.locator("canvas").screenshot(), original)
+        self.assertNotEqual(canvas.evaluate("el => el.toDataURL()"), original)
         self.assertEqual(home.locator("output").inner_text(), "Blends in")
         home.get_by_role("button", name="Reset smoothing").click()
-        self.assertEqual(home.locator("canvas").screenshot(), original)
+        self.assertEqual(slider.input_value(), initial_value)
+        self.assertEqual(home.locator("output").inner_text(), "Small peak")
+        self.assertEqual(canvas.evaluate("el => el.toDataURL()"), original)
 
     def test_search_across_fields_and_clear(self):
         archive = self.open_page("publications.html")

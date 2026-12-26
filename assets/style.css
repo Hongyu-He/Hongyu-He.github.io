@@ -331,7 +331,7 @@ img { display: block; max-width: 100%; height: auto; }
 .topic span { color: var(--accent); font-size: 1rem; font-weight: 600; }
 .topic strong {
     grid-column: 2;
-    max-width: 31ch;
+    max-width: 28ch;
     color: var(--ink);
     font-size: clamp(1.06rem, 1.4vw, 1.23rem);
     font-weight: 500;
@@ -511,7 +511,7 @@ img { display: block; max-width: 100%; height: auto; }
     .study-figure { border-top: 1px solid #3e5968; padding-top: 1.2rem; }
     .directions { grid-template-columns: 1fr; }
     .topic { padding-block: 1.3rem; }
-    .topic strong { text-wrap: pretty; }
+    .topic strong { max-width: none; text-wrap: pretty; }
     .project { grid-template-columns: 1fr auto; gap: .36rem 1rem; }
     .project > p { grid-column: 1 / -1; }
     .project h3 { font-size: 1.08rem; line-height: 1.45; }

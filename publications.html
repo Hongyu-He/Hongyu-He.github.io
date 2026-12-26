@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Publications — Hongyu He</title>
 <meta name="description" content="Publications by Hongyu He, spanning generative model collapse and synthetic-data contamination, AI safety in medicine, automated discovery, medical imaging and federated learning.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2314615c'/><text x='50' y='72' font-size='64' font-family='Georgia,serif' fill='%23fbfaf8' text-anchor='middle'>H</text></svg>">
+<link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="assets/style.css">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Publications — Hongyu He">
@@ -16,7 +16,10 @@
 
 <header class="site-head">
   <div class="wrap">
-    <a class="wordmark" href="index.html">Hongyu&nbsp;He</a>
+    <a class="wordmark" href="index.html" aria-label="Hongyu He, home">
+      <img src="assets/mark.svg" width="34" height="34" alt="">
+      <span>Hongyu He</span>
+    </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="research.html">Research</a>
@@ -53,7 +56,7 @@
       </li>
 
       <li class="pub">
-        <h2 class="pub-title">Language-dependent Diagnostic Safety of Medical AI Systems:
+        <h2 class="pub-title" id="language">Language-dependent Diagnostic Safety of Medical AI Systems:
           A Cross-lingual Benchmarking and Prospective Clinical Study</h2>
         <p class="pub-authors">Yuqian Wang, <span class="me">Hongyu He</span>, Rongpeng Zhu,
           Yunyi Lu, Pawit Phadungsaksawasdi, Manqiang Peng, Zengping Liu, Ke Zou, Ye Zhang,
@@ -66,9 +69,6 @@
         </p>
       </li>
 
-      <!-- TODO: this entry comes from the Google Scholar profile only. The IOVS issue is an
-           ARVO meeting-abstract issue and is not publicly retrievable, so the author list
-           below is expanded from Scholar initials and there is no link yet. Verify both. -->
       <li class="pub">
         <h2 class="pub-title">Multilingual Integration Improves Large Language Model Accuracy
           and Reduces Cross-language Disparities in Ophthalmic Question Answering</h2>
@@ -78,7 +78,7 @@
       </li>
 
       <li class="pub">
-        <h2 class="pub-title">AI-generated Data Contamination Erodes Pathological Variability
+        <h2 class="pub-title" id="contamination">AI-generated Data Contamination Erodes Pathological Variability
           and Diagnostic Reliability</h2>
         <p class="pub-authors"><span class="me">Hongyu He</span>, Shaowen Xiang, Ye Zhang,
           Yingtao Zhu, Jin Zhang, Yunyi Lu, Hao Deng, Emily Alsentzer, Yun Liu, Qingyu Chen,
@@ -125,10 +125,8 @@
         </p>
       </li>
 
-      <!-- TODO: no public link found for this ARVO poster abstract, and it does not appear
-           on the Google Scholar profile. Add the IOVS abstract URL when available. -->
       <li class="pub">
-        <h2 class="pub-title">Automated Discovery of Age-Related Retinal Biomarkers Using
+        <h2 class="pub-title" id="retina">Automated Discovery of Age-Related Retinal Biomarkers Using
           Deep Learning Framework</h2>
         <p class="pub-authors"><span class="me">Hongyu He</span>, Dianbo Liu</p>
         <p class="pub-venue">ARVO 2025 — Poster Session</p>
@@ -167,7 +165,7 @@
     <p class="pub-year">2023</p>
     <ul class="pubs">
       <li class="pub">
-        <h2 class="pub-title">SuperMask: Generating High-resolution Object Masks from
+        <h2 class="pub-title" id="supermask">SuperMask: Generating High-resolution Object Masks from
           Multi-view, Unaligned Low-resolution MRIs</h2>
         <p class="pub-authors">Hanxue Gu, <span class="me">Hongyu He</span>, Roy Colglazier,
           Jordan Axelrod, Robert French, Maciej A. Mazurowski</p>
@@ -183,7 +181,7 @@
     <p class="pub-year">2021</p>
     <ul class="pubs">
       <li class="pub">
-        <h2 class="pub-title">FaceGuard: Proactive Deepfake Detection</h2>
+        <h2 class="pub-title" id="deepfakes">FaceGuard: Proactive Deepfake Detection</h2>
         <p class="pub-authors">Yuankun Yang, Chenyue Liang, <span class="me">Hongyu He</span>,
           Xiaoyu Cao, Neil Zhenqiang Gong</p>
         <p class="pub-venue">Preprint, arXiv:2109.05673</p>
@@ -197,7 +195,7 @@
     <p class="pub-year">2020</p>
     <ul class="pubs">
       <li class="pub">
-        <h2 class="pub-title">Stochastic Channel-Based Federated Learning With Neural Network
+        <h2 class="pub-title" id="privacy">Stochastic Channel-Based Federated Learning With Neural Network
           Pruning for Medical Data Privacy Preservation: Model Development and Experimental
           Validation</h2>
         <p class="pub-authors">Rulin Shao, <span class="me">Hongyu He</span>, Ziwei Chen,
@@ -226,7 +224,7 @@
         </p>
       </li>
       <li class="pub">
-        <h2 class="pub-title">OpenHI2 — Open Source Histopathological Image Platform</h2>
+        <h2 class="pub-title" id="openhi">OpenHI2 — Open Source Histopathological Image Platform</h2>
         <p class="pub-authors">Pargorn Puttapirat, Haichuan Zhang, Jingyi Deng, Yuxin Dong,
           Jiangbo Shi, <span class="me">Hongyu He</span>, Zeyu Gao, Chunbao Wang,
           Xiangrong Zhang, Chen Li</p>
@@ -245,7 +243,7 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>&copy; 2026 Hongyu He</p>
+    <p>© 2026 Hongyu He</p>
     <div class="foot-links">
       <a href="mailto:hongyu.h@nus.edu.sg">hongyu.h@nus.edu.sg</a>
       <a href="https://scholar.google.com/citations?user=anDp3o0AAAAJ&amp;hl=en">Google Scholar</a>

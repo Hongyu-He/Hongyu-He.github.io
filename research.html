@@ -3,20 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research — Hongyu He</title>
-<meta name="description" content="Research directions of Hongyu He: AI scientists and autonomous discovery, self-evolving AI systems, and model collapse under synthetic-data contamination — tested in clinical and biomedical settings.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2314615c'/><text x='50' y='72' font-size='64' font-family='Georgia,serif' fill='%23fbfaf8' text-anchor='middle'>H</text></svg>">
+<title>Research | Hongyu He</title>
+<meta name="description" content="How Hongyu He studies AI scientists, belief revision, human oversight and model collapse, with illustrative examples and links to public work.">
+<link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="assets/style.css">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Research — Hongyu He">
-<meta property="og:description" content="AI scientists, self-evolving systems, and model collapse.">
+<meta property="og:title" content="Research | Hongyu He">
+<meta property="og:description" content="How Hongyu He studies AI scientists, belief revision, human oversight and model collapse, with illustrative examples and links to public work.">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head">
   <div class="wrap">
-    <a class="wordmark" href="index.html">Hongyu&nbsp;He</a>
+    <a class="wordmark" href="index.html" aria-label="Hongyu He, home">
+      <img src="assets/mark.svg" width="34" height="34" alt="">
+      <span>Hongyu He</span>
+    </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="research.html" aria-current="page">Research</a>
@@ -26,133 +29,157 @@
   </div>
 </header>
 
-<main id="main">
-  <div class="wrap">
-
-    <div class="page-head">
-      <h1 class="page-title">Research</h1>
-      <p class="page-standfirst">I work on generative AI systems that are supposed to
-      produce something new — and on the mechanisms by which they stop doing so. The three
-      directions below are one question seen from three sides.</p>
-    </div>
-
-    <section class="section">
-      <p class="eyebrow">Current directions</p>
-      <ol class="threads">
-        <li>
-          <div>
-            <h3>AI scientists</h3>
-            <p>Systems that generate and test hypotheses on their own, rather than executing
-            a plan a human wrote out in advance. Search over ideas, self-directed
-            experimentation, and the evaluation problem underneath both: deciding whether an
-            agent's output is a genuine finding or a fluent restatement of its training
-            data. My own attempts at this have been in biomarker discovery — searching for
-            candidate markers in retinal imaging rather than validating a pre-specified
-            list.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3>Self-evolving AI systems</h3>
-            <p>Agents that rewrite their own scaffolding — prompts, tools, the criteria they
-            are judged by — and improve across iterations. The interesting failure is not
-            that such a loop stalls but that it can appear to improve while drifting: when
-            the evaluator co-evolves with the agent, the reward can move faster than the
-            capability. What keeps a self-improvement loop anchored is, to me, the open
-            question.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3>Model collapse and synthetic-data contamination</h3>
-            <p>What happens to a generative model's diversity once it trains on
-            machine-generated output. This is the failure mode underneath the creativity
-            question, and it is not gradual in the way one might hope: the rare cases go
-            first. Across more than 800,000 synthetic data points spanning clinical text,
-            vision–language reporting and medical image synthesis, we found models
-            converging on generic phenotypes irrespective of architecture, with rare but
-            critical findings disappearing from the output entirely.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="section">
-      <div class="prose">
-        <p class="eyebrow">Why medicine</p>
-        <p>Clinical settings are where I test these questions, not the subject of them. Two
-        reasons. A lost rare case is not an abstract diversity metric there — it is a missed
-        pneumothorax. And medical records are already being populated with AI-generated
-        content, which makes the contamination loop something to measure now rather than
-        forecast.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <p class="eyebrow">Other threads</p>
-      <div class="entries">
-
-        <div class="entry">
-          <div class="entry-period">2024 – present</div>
-          <div class="entry-body">
-            <h3 class="entry-title">Safety and evaluation of clinical LLMs</h3>
-            <p class="entry-note">A survey of the safety challenges specific to large
-            language models in medicine, and cross-lingual work showing that diagnostic
-            safety is language-dependent — performance and failure modes shift with the
-            language a system is queried in, which matters for anywhere that is not
-            monolingual English.</p>
-          </div>
-        </div>
-
-        <div class="entry">
-          <div class="entry-period">2022 – 2023</div>
-          <div class="entry-body">
-            <h3 class="entry-title">Medical imaging</h3>
-            <p class="entry-note">At the Department of Radiology, Duke University Medical
-            Center. Multi-label classification of bone type and MRI series type
-            (axial / sagittal / coronal), annotation and 3D segmentation of bone MRI, and
-            CT-based body composition analysis for disease-risk prediction. The
-            <a href="publications.html">SuperMask</a> work came out of this period:
-            reconstructing high-resolution object masks from multi-view, unaligned
-            low-resolution MRIs.</p>
-          </div>
-        </div>
-
-        <div class="entry">
-          <div class="entry-period">2019 – 2021</div>
-          <div class="entry-body">
-            <h3 class="entry-title">Privacy-preserving and trustworthy ML</h3>
-            <p class="entry-note">Stochastic channel-based federated learning with neural
-            network pruning, aimed at training on medical data without centralising it; and
-            FaceGuard, a proactive approach to deepfake detection.</p>
-          </div>
-        </div>
-
-        <div class="entry">
-          <div class="entry-period">2019</div>
-          <div class="entry-body">
-            <h3 class="entry-title">Research infrastructure</h3>
-            <p class="entry-note">OpenHI2, an open-source platform for histopathological
-            image annotation and analysis.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="prose">
-        <p>If any of this overlaps with what you are working on, I am glad to hear from
-        you — <a href="mailto:hongyu.h@nus.edu.sg">hongyu.h@nus.edu.sg</a>.</p>
-      </div>
-    </section>
-
+<main id="main" class="wrap subpage">
+  <div class="page-head">
+    <h1>Research</h1>
+    <p>I study how language models reason about evidence. A model can suggest a new
+      hypothesis for almost any observation. The harder question is whether it
+      knows when an observation actually needs explaining.</p>
   </div>
+
+  <section id="questions" class="essay">
+    <div class="margin">
+      <h2>AI scientists</h2>
+      <p>Ongoing research</p>
+    </div>
+    <div class="prose">
+      <h3>When does a pattern deserve a new question?</h3>
+      <p>I design evaluations in which a model gets a proposed explanation and a
+        set of observations. I test whether it can identify a gap in that explanation
+        and suggest what to measure next. Equally important are cases where the
+        observations fit what we already know.</p>
+
+      <figure class="example">
+        <figcaption><strong>A toy example</strong>
+          A thermometer is off by exactly 1°C in every trial. In which experiment
+          would you investigate the effect of room temperature?</figcaption>
+        <div class="pairs">
+          <svg viewBox="0 0 278 168" role="img" aria-label="Experiment A. Both rooms have two readings one degree high and two readings one degree low.">
+            <text class="exp-name" x="9" y="21">Experiment A</text>
+            <path d="M52 56H264 M52 92H264 M52 128H264"/>
+            <g text-anchor="end">
+              <text x="42" y="61">+1°C</text>
+              <text x="42" y="97">0</text>
+              <text x="42" y="133">−1°C</text>
+            </g>
+            <circle cx="72" cy="128" r="6"/><circle cx="95" cy="56" r="6"/>
+            <circle cx="118" cy="56" r="6"/><circle cx="141" cy="128" r="6"/>
+            <circle cx="176" cy="56" r="6"/><circle cx="199" cy="128" r="6"/>
+            <circle cx="222" cy="128" r="6"/><circle cx="245" cy="56" r="6"/>
+            <text x="106" y="160" text-anchor="middle">Cool room</text>
+            <text x="211" y="160" text-anchor="middle">Warm room</text>
+          </svg>
+          <svg viewBox="0 0 278 168" role="img" aria-label="Experiment B. All four cool-room readings are one degree low. All four warm-room readings are one degree high.">
+            <text class="exp-name" x="9" y="21">Experiment B</text>
+            <path d="M52 56H264 M52 92H264 M52 128H264"/>
+            <g text-anchor="end">
+              <text x="42" y="61">+1°C</text>
+              <text x="42" y="97">0</text>
+              <text x="42" y="133">−1°C</text>
+            </g>
+            <circle cx="72" cy="128" r="6"/><circle cx="95" cy="128" r="6"/>
+            <circle cx="118" cy="128" r="6"/><circle cx="141" cy="128" r="6"/>
+            <circle cx="176" cy="56" r="6"/><circle cx="199" cy="56" r="6"/>
+            <circle cx="222" cy="56" r="6"/><circle cx="245" cy="56" r="6"/>
+            <text x="106" y="160" text-anchor="middle">Cool room</text>
+            <text x="211" y="160" text-anchor="middle">Warm room</text>
+          </svg>
+        </div>
+        <details>
+          <summary>What would I test next?</summary>
+          <p>In B, the thermometer reads low in the cool room and high in the warm room.
+            Temperature and room identity vary together. I’d change the temperature in
+            each room and ask whether the error changes direction. Both experiments
+            have the same mean absolute error, so that score alone misses the clue.</p>
+        </details>
+      </figure>
+    </div>
+  </section>
+
+  <section id="beliefs" class="essay">
+    <div class="margin">
+      <h2>Belief revision</h2>
+      <p>Ongoing research</p>
+    </div>
+    <div class="prose">
+      <h3>Can a language model challenge a consensus it learned in training?</h3>
+      <p>I’m interested in a case where a model has learned both a widely repeated claim
+        and scattered observations that contradict it. Can it connect those observations on
+        its own? A useful test also needs cases where the consensus holds up.</p>
+      <details>
+        <summary>Why include a correct consensus?</summary>
+        <p>A model that doubts every claim would look good on a test made entirely of
+          false claims. A matched set of true claims helps tell whether the model’s doubt
+          tracks the evidence.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="oversight" class="essay">
+    <div class="margin">
+      <h2>Human oversight</h2>
+      <p>Project mentor</p>
+    </div>
+    <div class="prose">
+      <h3>When should an AI scientist consult the researcher?</h3>
+      <p>I mentor a project on the choices agents make when a study brief leaves
+        something open. We ask which decisions an agent can justify from the data and
+        which ones depend on the researcher’s intent.</p>
+      <details>
+        <summary>How could a choice change the study?</summary>
+        <p>Suppose the goal is to compare performance across hospitals. An average
+          across patients gives larger hospitals more weight. An average across
+          hospitals gives every site equal weight. Both calculations are valid, but
+          they answer different questions.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="collapse" class="essay">
+    <div class="margin">
+      <h2>Model collapse</h2>
+      <p>2026 preprint</p>
+    </div>
+    <div class="prose">
+      <h3>What happens when training data come from an earlier model?</h3>
+      <p>My coauthors and I studied how repeated training on synthetic data changes
+        clinical text, image reports and medical images. We also tested whether
+        keeping real examples in the training set or filtering synthetic ones
+        could preserve diversity.</p>
+      <p>The <a href="index.html#study">homepage figure</a> shows one text experiment.
+        We used 790 clinical documents from the i2b2 dataset. The original notes
+        contained 656 distinct medical terms. Four generations of synthetic notes
+        contained 464, 379, 303 and 222, respectively. These counts measure vocabulary
+        breadth. Evaluating diagnostic accuracy requires a separate test.</p>
+      <div class="references">
+        <a href="https://arxiv.org/abs/2601.12946">Preprint</a>
+        <a href="https://arxiv.org/pdf/2601.12946v4#page=7">Source table</a>
+        <a href="publications.html#contamination">Authors and links</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="essay">
+    <div class="margin"><h2>Related work</h2></div>
+    <div class="prose">
+      <h3>Self-improving agents</h3>
+      <p>A longer-term interest is how an agent can learn to ask better questions when
+        no one knows the answer yet. If the agent also changes the way it judges its
+        ideas, how would we tell whether the ideas improved?</p>
+      <h3>Biomedical AI</h3>
+      <p>I’ve worked on <a href="publications.html#language">multilingual evaluation</a>,
+        <a href="publications.html#retina">retinal biomarker discovery</a> and
+        <a href="publications.html#supermask">3D MRI segmentation</a>. Earlier work
+        explored <a href="publications.html#privacy">federated learning</a>,
+        <a href="publications.html#deepfakes">deepfake detection</a> and
+        <a href="publications.html#openhi">digital pathology tools</a>.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>&copy; 2026 Hongyu He</p>
+    <p>© 2026 Hongyu He</p>
     <div class="foot-links">
       <a href="mailto:hongyu.h@nus.edu.sg">hongyu.h@nus.edu.sg</a>
       <a href="https://scholar.google.com/citations?user=anDp3o0AAAAJ&amp;hl=en">Google Scholar</a>

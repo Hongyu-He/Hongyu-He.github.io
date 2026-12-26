@@ -44,3 +44,15 @@ class SiteTest(unittest.TestCase):
                     if url.fragment:
                         ids = [attrs.get("id") for _, attrs in pages[target].elements]
                         self.assertEqual(ids.count(url.fragment), 1)
+
+    def test_cv_can_be_downloaded_from_home_and_cv_page(self):
+        for file in ["index.html", "cv.html"]:
+            with self.subTest(page=file):
+                links = Page(ROOT / file).attributes("a")
+                self.assertIn("assets/Hongyu-He-CV.pdf", [a["href"] for a in links if "download" in a])
+
+    def test_publication_links_include_the_featured_work(self):
+        publications = Page(ROOT / "publications.html")
+        resources = {a["href"] for a in publications.attributes("a")}
+        self.assertIn("https://arxiv.org/abs/2601.12946", resources)
+        self.assertIn("https://github.com/mazurowski-lab/Supermask", resources)

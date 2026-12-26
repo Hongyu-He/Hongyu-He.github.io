@@ -23,6 +23,53 @@ class BrowserTest(unittest.TestCase):
         page.goto((ROOT / filename).as_uri())
         return page
 
+    def test_shows_the_original_photo_and_returns_to_the_drawing(self):
+        home = self.open_page("index.html", java_script_enabled=False)
+        portrait = home.get_by_role("switch", name="Show original photograph")
+        photo = home.get_by_role("img", name="Photograph of Hongyu He")
+        sketch = home.get_by_role("img", name="A sketch of Hongyu He", exact=False)
+        self.assertEqual(sketch.get_attribute("src"), "assets/ink/desk.webp")
+        self.assertTrue(sketch.is_visible())
+        self.assertFalse(photo.is_visible())
+        portrait.press("Space")
+        self.assertTrue(photo.is_visible())
+        self.assertFalse(sketch.is_visible())
+        portrait.press("Space")
+        self.assertFalse(photo.is_visible())
+
+    def test_night_mode_changes_the_page_and_keeps_research_accessible(self):
+        home = self.open_page("index.html", java_script_enabled=False)
+        paper = home.locator("body")
+        initial = paper.evaluate("el => getComputedStyle(el).backgroundColor")
+        home.get_by_role("switch", name="Night mode").click()
+        ink = home.locator(".drawing").evaluate("el => getComputedStyle(el).content")
+        self.assertIn("desk-night.webp", ink)
+        self.assertNotEqual(paper.evaluate("el => getComputedStyle(el).backgroundColor"), initial)
+        home.get_by_role("link", name="Belief revision", exact=False).click()
+        self.assertTrue(home.url.endswith("research.html#beliefs"))
+
+    def test_keeps_night_mode_between_pages(self):
+        page = self.open_page("index.html")
+        mode = page.get_by_role("switch", name="Night mode")
+        mode.click()
+        navigation = page.get_by_role("navigation", name="Primary")
+        for label in ["Research", "Publications", "CV", "Home"]:
+            navigation.get_by_role("link", name=label).click()
+            self.assertTrue(mode.is_checked())
+
+    def test_feedback_link_opens_the_diagram_without_scripts(self):
+        page = self.open_page("publications.html", java_script_enabled=False)
+        page.get_by_role("link", name="Feedback loop").click()
+        page.get_by_text("Training data", exact=True).click()
+        self.assertTrue(page.get_by_text("When records are collected", exact=False).is_visible())
+
+    def test_questions_fit_on_a_laptop_screen(self):
+        for width, height in [(1280, 800), (1366, 768), (1440, 900)]:
+            with self.subTest(width=width, height=height):
+                home = self.open_page("index.html", viewport={"width": width, "height": height})
+                questions = home.get_by_role("region", name="Current research").bounding_box()
+                self.assertLessEqual(questions["y"] + questions["height"], height)
+
     def test_keyboard_smoothing_and_reset(self):
         home = self.open_page("index.html")
         slider = home.get_by_role("slider", name="Smoothing")

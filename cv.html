@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV | Hongyu He</title>
 <meta name="description" content="Research experience, education and selected work of Hongyu He, a PhD candidate in Biomedical Engineering at NUS. Download the one-page CV.">
-<link rel="icon" href="assets/mark.svg">
+<link rel="icon" href="assets/ink/monogram.svg">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/ink/print.css">
+<link rel="stylesheet" href="assets/ink/pages.css">
+<script src="assets/ink/mode.js" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:title" content="CV | Hongyu He">
 <meta property="og:description" content="Research experience, education and selected work of Hongyu He, a PhD candidate in Biomedical Engineering at NUS. Download the one-page CV.">
@@ -14,38 +17,49 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-head">
-  <div class="wrap">
-    <a class="wordmark" href="index.html" aria-label="Hongyu He, home">
-      <img src="assets/mark.svg" width="34" height="34" alt="">
-      <span>Hongyu He</span>
-    </a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="research.html">Research</a>
-      <a href="publications.html">Publications</a>
-      <a href="cv.html" aria-current="page">CV</a>
-    </nav>
-  </div>
+<header class="masthead wrap">
+  <a href="index.html" aria-label="Hongyu He, home">
+    <img class="monogram" src="assets/ink/monogram.svg" width="62" height="56" alt="">
+  </a>
+  <nav aria-label="Primary">
+    <a href="index.html">Home</a>
+    <a href="research.html">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="cv.html" aria-current="page">CV</a>
+  </nav>
+  <label class="mode" title="Night mode">
+    <input type="checkbox" role="switch" aria-label="Night mode" id="night">
+    <svg class="moon" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M22 3A16.8 16.8 0 1 0 36.7 25 15 15 0 0 1 22 3Z"/>
+      <path fill="currentColor" d="M22 3C3 8 3 34 26 36 6 40-4 7 22 3Zm8 3 1 5 4 1-4 1-1 5-1-5-4-1 4-1Zm-7 9 .8 2.4 2.1.6-2.1.5L23 21l-.7-2.5L20 18l2.3-.6Z" stroke="none"/>
+    </svg>
+    <svg class="sun" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="9"/>
+      <path d="M20 1v6m0 26v6M1 20h6m26 0h6M6 6l5 5m18 18 5 5M6 34l5-5M29 11l5-5M14 6l1 2.5m10 23 1 2.5M6 14l2.5 1m23 10 2.5 1M6 26l2.5-1m23-10 2.5-1M14 34l1-2.5m10-23L26 6"/>
+    </svg>
+  </label>
 </header>
 
 <main id="main" class="wrap subpage vita">
   <header class="page-head">
-    <div class="block-head">
+    <div>
       <h1>Hongyu He</h1>
-      <a class="action" href="assets/Hongyu-He-CV.pdf" download>
+      <p>PhD candidate in Biomedical Engineering, National University of Singapore</p>
+    </div>
+    <span class="scene cities" role="img" aria-label="A skyline linking Xi’an, Duke University and Singapore"></span>
+    <div class="cv-links">
+      <div class="foot-links">
+        <a href="mailto:hongyu.h@nus.edu.sg">hongyu.h@nus.edu.sg</a>
+        <a href="https://hongyu-he.github.io/">hongyu-he.github.io</a>
+        <a href="https://scholar.google.com/citations?user=anDp3o0AAAAJ&amp;hl=en">Google Scholar</a>
+        <a href="https://github.com/Hongyu-He">GitHub</a>
+      </div>
+      <a class="download" href="assets/Hongyu-He-CV.pdf" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
         </svg>
         Download CV (PDF)
       </a>
-    </div>
-    <p>PhD candidate in Biomedical Engineering, National University of Singapore</p>
-    <div class="foot-links">
-      <a href="mailto:hongyu.h@nus.edu.sg">hongyu.h@nus.edu.sg</a>
-      <a href="https://hongyu-he.github.io/">hongyu-he.github.io</a>
-      <a href="https://scholar.google.com/citations?user=anDp3o0AAAAJ&amp;hl=en">Google Scholar</a>
-      <a href="https://github.com/Hongyu-He">GitHub</a>
     </div>
   </header>
 
@@ -142,16 +156,9 @@
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <p>© 2026 Hongyu He</p>
-    <div class="foot-links">
-      <a href="mailto:hongyu.h@nus.edu.sg">hongyu.h@nus.edu.sg</a>
-      <a href="https://scholar.google.com/citations?user=anDp3o0AAAAJ&amp;hl=en">Google Scholar</a>
-      <a href="https://github.com/Hongyu-He">GitHub</a>
-    </div>
-  </div>
+<footer class="colophon wrap">
+  <p>© 2026 Hongyu He</p>
+  <a href="mailto:hongyu.h@nus.edu.sg">hongyu.h@nus.edu.sg</a>
 </footer>
-
 </body>
 </html>

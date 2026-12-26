@@ -32,10 +32,9 @@
 <main id="main" class="wrap subpage">
   <div class="page-head">
     <h1>Research</h1>
-    <p>An observation that defies a familiar explanation can be the start of a
-      discovery. What if that same observation gets lost as one generation of
-      models learns from the last? This question connects my work on AI
-      scientists and model collapse.</p>
+    <p>A discovery can begin with a detail that almost went unnoticed.
+      As AI takes a larger role in science, it can shape which details
+      reach us and which ones we think are worth pursuing.</p>
   </div>
 
   <section id="questions" class="essay">
@@ -45,55 +44,9 @@
     </div>
     <div class="prose">
       <h3>How can AI tell which questions are worth asking?</h3>
-      <p>One place to look for a good question is the gap between what we expect
-        and what we observe. I test whether a model can spot what an explanation
-        leaves unresolved and suggest what to measure next. I also test whether
-        it recognizes when the explanation already accounts for what we see.</p>
-
-      <figure class="example">
-        <figcaption><strong>A toy example</strong>
-          A thermometer is off by exactly 1°C in every trial. Each dot shows the error in one reading. In which experiment
-          would you investigate the effect of room temperature?</figcaption>
-        <div class="pairs">
-          <svg viewBox="0 0 278 168" role="img" aria-label="Experiment A. Both rooms have two readings one degree high and two readings one degree low.">
-            <text class="exp-name" x="9" y="21">Experiment A</text>
-            <path d="M52 56H264 M52 92H264 M52 128H264"/>
-            <g text-anchor="end">
-              <text x="42" y="61">+1°C</text>
-              <text x="42" y="97">0</text>
-              <text x="42" y="133">−1°C</text>
-            </g>
-            <circle cx="72" cy="128" r="6"/><circle cx="95" cy="56" r="6"/>
-            <circle cx="118" cy="56" r="6"/><circle cx="141" cy="128" r="6"/>
-            <circle cx="176" cy="56" r="6"/><circle cx="199" cy="128" r="6"/>
-            <circle cx="222" cy="128" r="6"/><circle cx="245" cy="56" r="6"/>
-            <text x="106" y="160" text-anchor="middle">Cool room</text>
-            <text x="211" y="160" text-anchor="middle">Warm room</text>
-          </svg>
-          <svg viewBox="0 0 278 168" role="img" aria-label="Experiment B. All four cool-room readings are one degree low. All four warm-room readings are one degree high.">
-            <text class="exp-name" x="9" y="21">Experiment B</text>
-            <path d="M52 56H264 M52 92H264 M52 128H264"/>
-            <g text-anchor="end">
-              <text x="42" y="61">+1°C</text>
-              <text x="42" y="97">0</text>
-              <text x="42" y="133">−1°C</text>
-            </g>
-            <circle cx="72" cy="128" r="6"/><circle cx="95" cy="128" r="6"/>
-            <circle cx="118" cy="128" r="6"/><circle cx="141" cy="128" r="6"/>
-            <circle cx="176" cy="56" r="6"/><circle cx="199" cy="56" r="6"/>
-            <circle cx="222" cy="56" r="6"/><circle cx="245" cy="56" r="6"/>
-            <text x="106" y="160" text-anchor="middle">Cool room</text>
-            <text x="211" y="160" text-anchor="middle">Warm room</text>
-          </svg>
-        </div>
-        <details>
-          <summary>What would I test next?</summary>
-          <p>In B, the thermometer reads low in the cool room and high in the warm room.
-            Temperature and room identity vary together. I’d change the temperature in
-            each room and ask whether the error changes direction. Both experiments
-            have the same mean absolute error, so that score alone misses the clue.</p>
-        </details>
-      </figure>
+      <p>Every question draws our attention toward some possibilities and away
+        from others. When AI helps choose what to ask, it can influence which
+        ideas ever get a chance to be tested.</p>
     </div>
   </section>
 
@@ -104,13 +57,9 @@
     </div>
     <div class="prose">
       <h3>What might we lose when AI learns from AI?</h3>
-      <p>What one model generates can become part of what the next model learns.
-        I study when that process narrows the range of patterns models can
-        represent and how to detect and prevent that loss.</p>
-      <p>Medicine gives this question a concrete setting. An AI-assisted report
-        can enter a patient’s record and later become training data. My coauthors
-        and I ask whether subsequent models can still describe the variety of
-        findings that clinicians encounter, including uncommon ones.</p>
+      <p>When models learn from earlier models, common patterns can persist
+        while rare ones fade. We could end up with a remarkably accurate
+        picture of what’s typical and a much narrower sense of what’s possible.</p>
       <div class="references">
         <a href="https://arxiv.org/abs/2601.12946">Public preprint</a>
         <a href="index.html#study">Explore the feedback loop</a>
@@ -126,16 +75,9 @@
     </div>
     <div class="prose">
       <h3>When should a model question what it has learned?</h3>
-      <p>I’m interested in how models weigh the strength of the evidence against
-        the familiarity of a claim. For example, can a model piece together
-        scattered observations that challenge a scientific consensus?
-        Can it also recognize when the consensus holds up?</p>
-      <details>
-        <summary>Why include a correct consensus?</summary>
-        <p>A model that doubts every claim would look good on a test made entirely of
-          false claims. A matched set of true claims helps tell whether the model’s doubt
-          tracks the evidence.</p>
-      </details>
+      <p>An idea can seem well supported simply because it’s often repeated.
+        If a model mistakes familiarity for evidence, the errors we’ve lived
+        with the longest may be the hardest to correct.</p>
     </div>
   </section>
 
@@ -146,16 +88,9 @@
     </div>
     <div class="prose">
       <h3>Which scientific decisions should we entrust to AI?</h3>
-      <p>Sometimes a choice about how to analyze data changes the question a study
-        answers. I mentor a project that asks when an AI agent can justify a choice
-        from the evidence and when it should ask the researcher what they intended.</p>
-      <details>
-        <summary>How could a choice change the study?</summary>
-        <p>Suppose the goal is to compare performance across hospitals. An average
-          across patients gives larger hospitals more weight. An average across
-          hospitals gives every site equal weight. Both calculations are valid, but
-          they answer different questions.</p>
-      </details>
+      <p>A choice that seems purely technical can determine whose needs count
+        or which errors matter most. Delegating that choice to AI can change
+        the purpose of a study, even when every calculation is correct.</p>
     </div>
   </section>
 
@@ -163,9 +98,9 @@
     <div class="margin"><h2>Related work</h2></div>
     <div class="prose">
       <h3>Self-improving agents</h3>
-      <p>A longer-term interest is how an agent can learn to ask better questions when
-        no one knows the answer yet. If the agent also changes the way it judges its
-        ideas, how would we tell whether the ideas improved?</p>
+      <p>An AI system can get better at meeting a standard even when that
+        standard misses what matters. In open-ended research, deciding what
+        counts as progress is itself a scientific question.</p>
       <h3>Biomedical AI</h3>
       <p>I’ve worked on <a href="publications.html#language">multilingual evaluation</a>,
         <a href="publications.html#retina">retinal biomarker discovery</a> and

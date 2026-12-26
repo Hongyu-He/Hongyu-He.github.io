@@ -1,0 +1,188 @@
+/* Illustrated inner pages share their header layout and printed type. */
+.scene {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3.35;
+    background: url("chapters.webp") center 2% / 100% auto no-repeat;
+}
+.journals {
+    aspect-ratio: 2.85;
+    background-position: center 55.5%;
+}
+.cities { background-position: center bottom; }
+.subpage { max-width: 69rem; margin-bottom: 4.2rem; }
+.page-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 37%;
+    align-items: center;
+    gap: 1.6rem 5%;
+    padding-block: clamp(2.4rem, 4.15vw, 4rem) 2rem;
+}
+.page-head h1 {
+    font-size: clamp(3.4rem, 5.7vw, 5.1rem);
+    letter-spacing: -.018em;
+    margin-left: -.04em;
+}
+.page-head p {
+    font-size: clamp(1.22rem, 1.6vw, 1.42rem);
+    margin-top: .68em;
+    line-height: 1.45;
+    text-wrap: balance;
+}
+.page-head .cv-links, .archive-tools { grid-column: 1 / -1; }
+.cv-links, .download { display: flex; align-items: center; }
+.cv-links { justify-content: space-between; gap: .55rem 1.7rem; flex-wrap: wrap; }
+.download { gap: .44em; min-height: 44px; font-size: 1.16rem; }
+.download svg { width: 1em; height: 1em; }
+.vita .foot-links { margin: 0; font-size: 1.1rem; }
+.vita .page-head p { font-style: italic; }
+
+/* Research questions */
+.research .page-head { padding-bottom: clamp(2.4rem, 4.15vw, 4rem); }
+.essay {
+    grid-template-columns: 23% minmax(0, 1fr);
+    align-items: center;
+    padding-block: 2.1rem;
+}
+.margin { text-align: center; }
+.margin .vignette { width: 7.6rem; margin-bottom: .48rem; }
+.margin h2 { font-size: clamp(1.52rem, 2vw, 1.85rem); }
+.margin p { font-size: 1.05rem; font-style: italic; }
+.prose h3 {
+    font-size: clamp(1.7rem, 2.35vw, 2.15rem);
+    font-weight: 400;
+    line-height: 1.21;
+    text-wrap: pretty;
+}
+.prose p { margin-top: .7em; font-size: 1.28rem; line-height: 1.55; max-width: 70ch; text-wrap: balance; }
+.prose .references { margin-block: .4rem .18rem; }
+.essay:has(details[open]), .essay:last-child { align-items: start; }
+details summary { font-size: 1.13rem; cursor: pointer; width: fit-content; }
+details summary:hover { text-decoration: underline; text-underline-offset: .21em; }
+.study-figure {
+    max-width: 27rem;
+    margin-top: 1.1rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.1rem;
+    --mint: var(--ink);
+    --plate: var(--paper);
+}
+.study-figure figcaption, .loop label { color: var(--ink); font-weight: 400; }
+.study-figure figcaption span { color: var(--muted); font-size: 1rem; font-style: italic; }
+.loop .forward, .loop .return { color: var(--muted); }
+.loop label { font-size: clamp(.93rem, 2vw, 1.08rem); }
+.loop label svg { border-color: var(--line); }
+.loop p { color: var(--text); font-size: 1.08rem; margin-top: .1rem; }
+
+/* Publications */
+@media screen and (min-width: 56.01rem) {
+    .publications .page-head { grid-template-columns: minmax(0, 1fr) 31%; }
+}
+.archive-tools { margin: 0; }
+.search svg { left: .18rem; }
+.search input {
+    border: 0;
+    border-bottom: 1px solid var(--muted);
+    border-radius: 0;
+    padding: .45rem .25rem .45rem 2.15rem;
+    font-size: 1.2rem;
+}
+.search input::placeholder, .archive-tools output { font-style: italic; }
+.archive-tools output { font-size: 1.18rem; }
+.years { gap: .2rem clamp(1rem, 2.3vw, 2rem); font-size: 1.18rem; }
+.years a, .pub-links a { font-weight: 400; }
+.year { grid-template-columns: 17% minmax(0, 1fr); }
+.year h2 { font-size: clamp(2.65rem, 3.25vw, 3.25rem); letter-spacing: .01em; }
+.pubs { max-width: none; gap: 1.45rem; }
+.pub {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 1.25rem;
+}
+.pub[hidden] { display: none; }
+.pub:not([hidden]) ~ .pub { padding-top: 1.65rem; border-top: 1px dotted var(--line); }
+.pub-title, .pub-authors { grid-column: 1 / -1; }
+.pub-title {
+    font-size: clamp(1.45rem, 1.85vw, 1.68rem);
+    font-weight: 400;
+    letter-spacing: -.005em;
+    line-height: 1.22;
+    text-wrap: balance;
+}
+.pub-title:target { text-decoration: underline 1px; text-underline-offset: .18em; }
+.pub-authors { font-size: 1.12rem; line-height: 1.45; margin-block: .68rem .35rem; }
+.me { font-weight: 700; }
+.pub-venue { font-size: 1.12rem; }
+.pub-links { margin: 0; font-size: 1.06rem; }
+
+/* CV */
+@media screen {
+    .cv-section { grid-template-columns: 21% minmax(0, 1fr); gap: 4.5%; }
+    .cv-section > h2 { font-size: clamp(2rem, 2.72vw, 2.45rem); text-wrap: balance; }
+    .records h3 { font-size: clamp(1.34rem, 1.77vw, 1.57rem); font-weight: 400; }
+    .records p { font-size: 1.18rem; line-height: 1.52; }
+    .job span { font-size: 1.08rem; font-style: italic; }
+    .job::before {
+        width: 8px;
+        height: 8px;
+        left: calc(-1.5rem - 4.5px);
+        top: .56em;
+        border-radius: 0;
+        transform: rotate(45deg);
+    }
+}
+@media screen and (max-width: 56rem) {
+    .subpage { max-width: 42rem; }
+    .page-head { grid-template-columns: 1fr; text-align: center; gap: 1.3rem; }
+    .page-head p { font-size: 1.22rem; margin-inline: auto; }
+    .scene { width: min(89%, 21rem); justify-self: center; grid-row: 1; }
+    .journals { width: min(80%, 15rem); }
+    .cv-links, .foot-links, .archive-tools { justify-content: center; }
+    .cv-links { flex-direction: column; }
+    .margin { text-align: left; }
+    .margin:has(.vignette) {
+        display: grid;
+        grid-template-columns: 5.1rem 1fr;
+        column-gap: 1.15rem;
+        align-items: end;
+    }
+    .margin .vignette { width: 100%; grid-row: span 2; margin: 0; }
+    .margin p { align-self: start; margin-top: .28rem; }
+    .essay, .cv-section, .year { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding-block: 2rem; }
+    .prose p { font-size: 1.16rem; }
+    .search { width: 100%; }
+    .years { width: 100%; max-width: none; column-gap: .35rem; justify-content: space-between; }
+    .year h2 { position: static; font-size: 2.3rem; }
+    .pub { display: block; }
+    .pubs { gap: 1rem; }
+    .pub:not([hidden]) ~ .pub { padding-top: 1.45rem; }
+    .pub-links { column-gap: 1.3rem; }
+    .records p { font-size: 1.12rem; }
+}
+@media screen and (max-width: 38rem) {
+    .subpage { margin-bottom: 2.6rem; }
+    .page-head { padding-block: 1.7rem 1.4rem; gap: 1rem; }
+    .page-head h1 { font-size: clamp(2.85rem, 12vw, 3.55rem); }
+    .page-head p { font-size: 1.14rem; }
+    .research .page-head { padding-bottom: 1.8rem; }
+    .margin:has(.vignette) { grid-template-columns: 4.25rem 1fr; }
+    .margin h2, .prose h3 { font-size: 1.51rem; }
+    .prose p, .pub-authors, .pub-venue, .records p { font-size: 1.07rem; }
+    .prose .references { column-gap: .95rem; }
+    .archive-tools { gap: .45rem; }
+    .years { font-size: clamp(.95rem, 4vw, 1.12rem); }
+    .pub-title { font-size: 1.35rem; }
+    .vita .foot-links { column-gap: 1rem; font-size: 1rem; }
+    .vita .foot-links a { padding-block: .33rem; }
+    .job { flex-direction: column; }
+}
+@media print {
+    .masthead, .colophon, .scene, .download { display: none; }
+    body { background: white; color: black; font-size: 10.5pt; }
+    .subpage { width: 100%; max-width: none; margin-bottom: 0; }
+    .page-head { display: block; }
+    .vita .page-head h1 { font-size: 30pt; }
+    .vita .page-head p { margin-top: .25rem; }
+    .vita .foot-links { font-size: 10pt; }
+}

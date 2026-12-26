@@ -1,6 +1,7 @@
 """Static site checks. Run with conda run -n ai4med python -m unittest discover -s _tests."""
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import unittest
 from urllib.parse import urlsplit
 
@@ -22,6 +23,15 @@ class Page(HTMLParser):
 
 
 class SiteTest(unittest.TestCase):
+    def test_illustrations_referenced_by_stylesheets_exist(self):
+        ink = ROOT / "assets" / "ink"
+        for stylesheet in ["print.css", "pages.css"]:
+            css = (ink / stylesheet).read_text(encoding="utf-8")
+            for url in re.findall(r'url\("([^"]+)"\)', css):
+                if not urlsplit(url).scheme:
+                    with self.subTest(stylesheet=stylesheet, asset=url):
+                        self.assertTrue((ink / url).is_file())
+
     def test_research_overview_precedes_the_featured_paper(self):
         home = Page(ROOT / "index.html")
         headings = [heading["id"] for heading in home.attributes("h2")]
